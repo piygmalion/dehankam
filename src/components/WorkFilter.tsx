@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { themes, works, type WorkTheme } from "@/data/site";
-
+import { workImages } from "@/data/media";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 export function WorkFilter({ compact = false }: { compact?: boolean }) {
   const [theme, setTheme] = useState<WorkTheme | "semua">("semua");
 
@@ -15,91 +19,85 @@ export function WorkFilter({ compact = false }: { compact?: boolean }) {
   const list = compact ? filtered.slice(0, 6) : filtered;
 
   return (
-    <div>
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter tema karya">
-        {themes.map((t) => {
-          const active = theme === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setTheme(t.id)}
-              className={`rounded-sm px-3 py-1.5 text-sm font-medium transition ${
-                active
-                  ? "bg-navy text-paper"
-                  : "border border-navy/15 bg-paper text-slate hover:border-navy/40 hover:text-navy"
-              }`}
-            >
-              {t.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <ul className="mt-8 divide-y divide-navy/10 border-y border-navy/10">
-        {list.map((work) => (
-          <li key={work.id} className="grid gap-4 py-7 md:grid-cols-[1.4fr_1fr] md:gap-10">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">
-                <span>{work.themeLabel}</span>
-                <span className="text-navy/25">·</span>
-                <span className="text-slate">{work.artifact}</span>
-                <span className="text-navy/25">·</span>
-                <span className={work.status === "publik" ? "text-navy" : "text-slate"}>
-                  {work.status === "publik" ? "Publik" : "Internal"}
-                </span>
-              </div>
-              <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-navy md:text-[1.75rem]">
-                {work.title}
-              </h3>
-              <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-slate">
-                {work.summary}
-              </p>
-              {work.note ? (
-                <p className="mt-3 text-sm text-slate/80">{work.note}</p>
-              ) : null}
-            </div>
-            <div className="space-y-3 text-sm text-slate">
-              <p>
-                <span className="font-semibold text-navy">Peran DEHANKAM.</span> {work.role}
-              </p>
-              <p>
-                <span className="font-semibold text-navy">Output.</span> {work.output}
-              </p>
-              {work.links?.length ? (
-                <div className="flex flex-wrap gap-3 pt-1">
-                  {work.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-navy underline decoration-gold/70 underline-offset-4 transition hover:text-gold-deep"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              ) : (
-                <p className="pt-1 text-sm italic text-slate/70">Tautan tidak ditampilkan (internal).</p>
-              )}
-            </div>
-          </li>
+    <Tabs
+      value={theme}
+      onValueChange={(v) => setTheme(v as WorkTheme | "semua")}
+      className="w-full"
+    >
+      <TabsList aria-label="Filter tema karya">
+        {themes.map((t) => (
+          <TabsTrigger key={t.id} value={t.id}>
+            {t.label}
+          </TabsTrigger>
         ))}
-      </ul>
+      </TabsList>
+
+      <TabsContent value={theme} forceMount>
+        <AnimatePresence mode="wait">
+          <motion.ul
+            key={theme}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.45 }}
+            className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+          >
+            {list.map((work, i) => (
+              <motion.li
+                key={work.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05, duration: 0.5 }}
+                className="group relative overflow-hidden bg-navy-deep"
+              >
+                <div className="aspect-[4/5] overflow-hidden">
+                  <img
+                    src={workImages[work.id] ?? workImages["siaga-aceh"]}
+                    alt=""
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/35 to-transparent" />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 p-5 text-paper">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+                    {work.themeLabel} · {work.status === "publik" ? "Publik" : "Internal"}
+                  </p>
+                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold leading-tight">
+                    {work.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-sm text-paper/70">{work.summary}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+                    {work.links?.length ? (
+                      work.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-gold transition hover:text-paper"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      ))
+                    ) : (
+                      <span className="italic text-paper/45">Internal</span>
+                    )}
+                  </div>
+                </div>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </AnimatePresence>
+      </TabsContent>
 
       {compact ? (
-        <div className="mt-8">
-          <Link
-            href="/karya/"
-            className="inline-flex rounded-sm border border-navy/20 px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-gold hover:text-gold-deep"
-          >
-            Lihat semua karya
-          </Link>
+        <div className="mt-10">
+          <Button asChild variant="soft">
+            <Link href="/karya/">Lihat semua karya</Link>
+          </Button>
         </div>
       ) : null}
-    </div>
+    </Tabs>
   );
 }

@@ -8,7 +8,13 @@ const basePath =
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  images: { unoptimized: true },
+  images: {
+    unoptimized: true,
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "videos.pexels.com" },
+    ],
+  },
   basePath: basePath || undefined,
   assetPrefix: basePath || undefined,
 };

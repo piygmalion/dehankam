@@ -1,32 +1,39 @@
-import type { Metadata } from "next";
-import { WorkFilter } from "@/components/WorkFilter";
-import { site } from "@/data/site";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Karya",
-  description: `Portofolio kajian dan artefak digital ${site.name}.`,
-};
+import { WorkFilter } from "@/components/WorkFilter";
+import { Reveal } from "@/components/motion";
+import { media } from "@/data/media";
 
 export default function KaryaPage() {
   return (
-    <div className="bg-paper">
-      <div className="atmosphere border-b border-navy/10">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-deep">
-            Portofolio
-          </p>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-semibold text-navy md:text-5xl">
-            Karya
-          </h1>
-          <p className="mt-4 max-w-2xl text-slate">
-            Filter per tema. Karya publik menyertakan tautan demo atau repositori jika aman
-            ditampilkan. Karya internal hanya judul dan ringkasan non-sensitif.
-          </p>
+    <>
+      <section className="relative min-h-[55vh] overflow-hidden bg-navy-deep">
+        <img
+          src={media.data}
+          alt=""
+          className="ken-burns absolute inset-0 h-full w-full object-cover opacity-45"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/55 to-navy-deep/25" />
+        <div className="relative mx-auto flex min-h-[55vh] max-w-7xl items-end px-5 pb-14 pt-32 md:px-8">
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              Portofolio
+            </p>
+            <h1 className="mt-3 font-[family-name:var(--font-display)] text-5xl font-semibold text-paper md:text-7xl">
+              Karya
+            </h1>
+            <p className="mt-4 max-w-2xl text-paper/70">
+              Filter per tema. Karya publik menyertakan tautan demo atau repositori jika aman
+              ditampilkan.
+            </p>
+          </Reveal>
         </div>
-      </div>
-      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
-        <WorkFilter />
-      </div>
-    </div>
+      </section>
+      <section className="bg-paper">
+        <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+          <WorkFilter />
+        </div>
+      </section>
+    </>
   );
 }

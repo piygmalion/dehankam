@@ -3,8 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Menu } from "lucide-react";
 import { site } from "@/data/site";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 const nav = [
   { href: "/", label: "Beranda" },
@@ -15,12 +26,29 @@ const nav = [
 
 export function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const isHome = pathname === "/";
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const solid = scrolled || !isHome;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-navy/10 bg-paper/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 transition-all duration-500",
+        solid
+          ? "border-b border-navy/10 bg-paper/90 backdrop-blur-md"
+          : "bg-transparent",
+      )}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+        <Link href="/" className="flex items-center gap-3">
           <Image
             src="/logo.png"
             alt={`Logo ${site.name}`}
@@ -29,12 +57,17 @@ export function Header() {
             className="h-8 w-auto"
             priority
           />
-          <span className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-[0.04em] text-navy">
+          <span
+            className={cn(
+              "font-[family-name:var(--font-display)] text-xl font-semibold tracking-[0.06em] transition-colors",
+              solid ? "text-navy" : "text-paper",
+            )}
+          >
             {site.name}
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {nav.map((item) => {
             const active =
               item.href === "/"
@@ -44,61 +77,59 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium transition-colors ${
-                  active ? "text-navy" : "text-slate hover:text-navy"
-                }`}
+                className={cn(
+                  "text-sm font-medium transition-colors",
+                  solid
+                    ? active
+                      ? "text-navy"
+                      : "text-slate hover:text-navy"
+                    : active
+                      ? "text-paper"
+                      : "text-paper/70 hover:text-paper",
+                )}
               >
                 {item.label}
               </Link>
             );
           })}
-          <Link
-            href="/hubungi/"
-            className="rounded-sm bg-navy px-3.5 py-2 text-sm font-semibold text-paper transition hover:bg-navy-deep"
-          >
-            Hubungi
-          </Link>
+          <Button asChild variant={solid ? "default" : "outline"} size="sm">
+            <Link href="/hubungi/">Hubungi</Link>
+          </Button>
         </nav>
 
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-navy/15 text-navy md:hidden"
-          aria-label={open ? "Tutup menu" : "Buka menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="sr-only">Menu</span>
-          <span className="flex flex-col gap-1.5">
-            <span className={`block h-0.5 w-5 bg-current transition ${open ? "translate-y-2 rotate-45" : ""}`} />
-            <span className={`block h-0.5 w-5 bg-current transition ${open ? "opacity-0" : ""}`} />
-            <span className={`block h-0.5 w-5 bg-current transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
-          </span>
-        </button>
-      </div>
-
-      {open ? (
-        <div className="border-t border-navy/10 bg-paper px-5 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-base font-medium text-navy"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link
-              href="/hubungi/"
-              className="mt-1 inline-flex w-fit rounded-sm bg-navy px-3.5 py-2 text-sm font-semibold text-paper"
-              onClick={() => setOpen(false)}
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              variant={solid ? "ghost" : "outline"}
+              size="icon"
+              className={cn("md:hidden", !solid && "border-paper/30 text-paper")}
+              aria-label="Buka menu"
             >
-              Hubungi
-            </Link>
-          </div>
-        </div>
-      ) : null}
+              <Menu />
+            </Button>
+          </SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>{site.name}</SheetTitle>
+              <p className="text-sm text-slate">{site.expansion}</p>
+            </SheetHeader>
+            <div className="flex flex-col gap-4">
+              {nav.map((item) => (
+                <SheetClose asChild key={item.href}>
+                  <Link href={item.href} className="text-lg font-medium text-navy">
+                    {item.label}
+                  </Link>
+                </SheetClose>
+              ))}
+              <SheetClose asChild>
+                <Button asChild className="mt-4 w-fit">
+                  <Link href="/hubungi/">Hubungi</Link>
+                </Button>
+              </SheetClose>
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
     </header>
   );
 }

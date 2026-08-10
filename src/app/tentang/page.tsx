@@ -1,26 +1,37 @@
-import type { Metadata } from "next";
-import { expertise, site } from "@/data/site";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Tentang",
-  description: `Profil ${site.name}: misi, pendekatan, dan area keahlian.`,
-};
+import { Reveal, ParallaxImage } from "@/components/motion";
+import { expertise, site } from "@/data/site";
+import { media } from "@/data/media";
+import { Separator } from "@/components/ui/separator";
 
 export default function TentangPage() {
   return (
-    <div className="atmosphere">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-deep">
-          Tentang
-        </p>
-        <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-semibold text-navy md:text-5xl">
-          {site.name}
-        </h1>
-        <p className="mt-3 text-lg text-slate">{site.expansion}</p>
+    <>
+      <section className="relative min-h-[70vh] overflow-hidden bg-navy-deep">
+        <img
+          src={media.about}
+          alt=""
+          className="ken-burns absolute inset-0 h-full w-full object-cover opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/50 to-navy-deep/30" />
+        <div className="relative mx-auto flex min-h-[70vh] max-w-7xl items-end px-5 pb-16 pt-32 md:px-8">
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              Tentang
+            </p>
+            <h1 className="mt-3 font-[family-name:var(--font-display)] text-5xl font-semibold text-paper md:text-7xl">
+              {site.name}
+            </h1>
+            <p className="mt-3 text-lg text-paper/70">{site.expansion}</p>
+          </Reveal>
+        </div>
+      </section>
 
-        <div className="mt-14 grid gap-12 md:grid-cols-[1fr_1fr]">
-          <section>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-navy">
+      <section className="bg-paper">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
+          <Reveal>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold text-navy">
               Misi
             </h2>
             <p className="mt-4 leading-relaxed text-slate">
@@ -28,9 +39,9 @@ export default function TentangPage() {
               memetakan risiko, menyusun evidence yang dapat diaudit, dan menyampaikan
               temuan dalam bentuk briefing serta artefak digital yang jelas.
             </p>
-          </section>
-          <section>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-navy">
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold text-navy">
               Pendekatan
             </h2>
             <p className="mt-4 leading-relaxed text-slate">
@@ -38,28 +49,45 @@ export default function TentangPage() {
               briefing kebijakan. Klaim disusun dari sumber yang dapat dilacak; materi
               publik dipisahkan dari lampiran internal yang sensitif.
             </p>
-          </section>
+          </Reveal>
         </div>
+      </section>
 
-        <section className="mt-16 border-t border-navy/10 pt-14">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-navy">
-            Area keahlian
-          </h2>
-          <p className="mt-3 max-w-2xl text-slate">
-            Diturunkan dari portofolio yang telah dikerjakan — bukan klaim generik.
-          </p>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            {expertise.map((item) => (
-              <article key={item.title} className="border-t border-navy/15 pt-5">
-                <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-navy">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate">{item.body}</p>
-              </article>
+      <section className="bg-mist/50">
+        <div className="mx-auto max-w-7xl px-5 py-20 md:px-8">
+          <Reveal>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold text-navy md:text-4xl">
+              Area keahlian
+            </h2>
+            <p className="mt-3 max-w-2xl text-slate">
+              Diturunkan dari portofolio yang telah dikerjakan — bukan klaim generik.
+            </p>
+          </Reveal>
+          <Separator className="my-10" />
+          <div className="grid gap-10 md:grid-cols-2">
+            {expertise.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.05}>
+                <article>
+                  <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-navy">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate">{item.body}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
-        </section>
-      </div>
-    </div>
+        </div>
+      </section>
+
+      <section className="bg-paper">
+        <div className="mx-auto max-w-7xl px-5 pb-24 pt-4 md:px-8">
+          <ParallaxImage
+            src={media.mapDetail}
+            alt="Pemandangan kota sebagai konteks kajian wilayah"
+            className="aspect-[21/9] w-full"
+          />
+        </div>
+      </section>
+    </>
   );
 }

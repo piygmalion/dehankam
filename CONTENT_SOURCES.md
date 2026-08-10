@@ -12,17 +12,31 @@ Dokumen ini memetakan salinan publik di situs ini ke folder lokal, Drive, dan re
 | Email `hallodehankam@gmail.com` | Konfirmasi pemilik | |
 | Tagline & misi | Inferensi netral dari pola karya + konfirmasi “tulis netral” | Bukan klaim legal dari akta |
 
+## Media atmosferik (Unsplash / Pexels)
+
+| Penggunaan | URL / ID | Catatan |
+|---|---|---|
+| Hero video | Pexels `3571264` (aerial) | `src/data/media.ts` → `heroVideo` |
+| Hero poster / earth | Unsplash `photo-1451187580459-43490279c0fa` | Fallback poster |
+| Tentang / peta | Unsplash `photo-1524661135-423995f22d0b` | |
+| Kebencanaan | Unsplash `photo-1547683905-f686c993aae5` | |
+| Agraria | Unsplash `photo-1500382017468-9049fed747ef` | |
+| Keamanan / kota | Unsplash `photo-1486406146926-c627a92ad1ab` | |
+| Data | Unsplash `photo-1551288049-bebda4e38f71` | |
+| Kontak / gunung | Unsplash `photo-1506905925346-21bda4d32df4` | |
+| Karya thumbnails | Lihat `workImages` di `src/data/media.ts` | Hanya atmosferik, bukan dokumentasi operasional |
+
+Inspirasi layout: pola cinematic Wolverine Worldwide (full-bleed hero video, panel fokus, storytelling gambar) — diadaptasi untuk lembaga kajian (calm authority).
+
 ## Halaman
 
 | Section | Isi | Sumber |
 |---|---|---|
-| Beranda — hero | Identitas, tagline, CTA | `src/data/site.ts` + konfirmasi |
-| Beranda — fokus | Area keahlian | Diturunkan dari daftar karya di bawah |
-| Beranda — karya terpilih | Subset portofolio | `src/data/site.ts` → `works` |
-| Beranda — pendekatan | 4 metode | Pola README karya + kerangka agent di Drive |
-| Tentang | Misi, pendekatan, keahlian | Inferensi dari karya; tanpa atribusi pihak lain |
-| Karya | Filter + daftar penuh | Inventory GitHub `piygmalion` + folder Documents |
-| Pendekatan | Empat langkah | Sama |
+| Beranda — hero | Identitas, tagline, CTA + video | `src/data/site.ts` + `media.ts` |
+| Beranda — fokus | Area keahlian + foto full-bleed | Diturunkan dari daftar karya |
+| Beranda — karya terpilih | Grid visual + Tabs shadcn | `works` + `workImages` |
+| Beranda — pendekatan | Accordion shadcn | Pola README karya |
+| Tentang / Karya / Pendekatan / Hubungi | Immersive sections | Sama + media |
 | Hubungi | Email | Konfirmasi pemilik |
 
 ## Karya → sumber
